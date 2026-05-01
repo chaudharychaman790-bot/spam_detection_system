@@ -5,9 +5,9 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.naive_bayes import MultinomialNB
 
 # Load dataset
-df = pd.read_csv('spam.csv', encoding='latin1')
+df = pd.read_csv('spam_generated.csv', encoding='latin1')
 
-df = df[['v1', 'v2']]
+#df = df[['v1', 'v2']]
 df.columns = ['label', 'text']
 
 # Clean text
