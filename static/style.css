@@ -1,0 +1,121 @@
+/* static/style.css - Responsive, accessible stylesheet for Spam Detector app */
+
+/* 1. CSS variables for colors, typography, spacing */
+:root {
+  --color-primary: #007BFF;       /* Primary color (blue) */
+  --color-accent: #FFC107;        /* Accent color (amber) */
+  --color-success: #28A745;       /* Success (green) */
+  --color-error: #DC3545;         /* Error (red) */
+  --color-bg: #F8F9FA;            /* Page background (light gray) */
+  --color-text: #212529;          /* Default text color (dark gray) */
+  --spacing: 1rem;                /* Base spacing unit */
+  --radius: 0.5rem;               /* Border radius */
+  --font-family: 'Inter', sans-serif; /* Primary font stack */
+  --transition-speed: 0.3s;       /* Animation speed */
+}
+
+body {
+  background-image: url('spam.png');
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+}
+
+/* Container for the form */
+.container {
+  max-width: 600px;
+  width: 100%;
+  padding: var(--spacing);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Header */
+h1 {
+  font-size: 2rem;
+  margin-bottom: calc(var(--spacing) * 1.5);
+}
+
+/* Message textarea */
+textarea#message {
+  width: 100%;
+  padding: var(--spacing);
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: var(--radius);
+  resize: vertical;
+  transition: border-color var(--transition-speed);
+}
+textarea#message:focus-visible {
+  border-color: var(--color-accent);
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Button */
+button {
+  margin-top: var(--spacing);
+  padding: calc(var(--spacing) * 0.75) var(--spacing);
+  font-size: 1rem;
+  color: white;
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color var(--transition-speed), transform var(--transition-speed);
+}
+button:hover, button:focus-visible {
+  background-color: var(--color-accent);
+  outline: 3px solid var(--color-accent);
+}
+button:active {
+  transform: scale(0.98);
+}
+
+/* Result text */
+#result {
+  margin-top: calc(var(--spacing) * 1.5);
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+/* Responsive adjustments (if needed) */
+@media (max-width: 480px) {
+  .container {
+    padding: calc(var(--spacing) * 0.5);
+  }
+  h1 { font-size: 1.5rem; }
+  textarea#message, button { font-size: 0.9rem; }
+}
+
+/* 2. Dark mode: override variables on body.dark */
+body.dark {
+  --color-bg: #121212;
+  --color-text: #e0e0e0;
+  --color-primary: #4eccaa;  /* Slightly lighter teal for dark bg */
+  --color-accent: #b84bff;
+}
+body.dark button {
+  background-color: var(--color-primary);
+}
+body.dark button:hover, body.dark button:focus-visible {
+  background-color: var(--color-accent);
+}
+
+/* 3. Accessibility: reduced-motion media query */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
